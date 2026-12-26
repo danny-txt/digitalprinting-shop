@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
 """Build preview pages for digitalprinting.shop.
 
-Catalog cards link to preview/<slug>.html where visitors can look through
-every page as images first, then download the free PDF from there.
+Catalog cards carry an inline arrow slideshow of every page, so visitors
+can flip through a design right in the catalog without opening a new page,
+then download the free PDF from the card. Standalone preview/<slug>.html
+pages are still generated for SEO and direct links.
 Re-runnable: renders page images, regenerates preview pages, index cards
 and sitemap. Run after adding a design to DESIGNS below.
 """
@@ -123,6 +125,14 @@ footer a,.box a{color:#7fd4f5;text-decoration:none}
 #lightbox{position:fixed;inset:0;background:rgba(4,8,13,.94);display:none;align-items:center;justify-content:center;z-index:50;cursor:zoom-out;padding:18px}
 #lightbox.open{display:flex}#lightbox img{max-width:100%;max-height:100%;border-radius:8px;background:#fff}
 .more{padding:14px 0 4px}.more a{color:#7fd4f5;text-decoration:none;font-weight:700}
+.card .slideshow{margin:0;max-width:none}
+.card .slide-viewport{border:0;border-bottom:1px solid rgba(255,255,255,.1);border-radius:0;aspect-ratio:900/1165}
+.card .slide img{height:100%;object-fit:contain}
+.card .arrow{width:42px;height:42px;font-size:27px}
+.card .arrow.prev{left:8px}.card .arrow.next{right:8px}
+.card .slide-meta{margin:10px 14px 0}
+.card .slide-count{font-size:13px}
+.card .hint{font-size:12px;color:#9aa6b5;font-weight:600}
 """
 
 # Temporary bridge until GitHub Pages issues the TLS certificate and
@@ -147,55 +157,67 @@ HTTPS_BRIDGE_JS = """<script>
 SLIDESHOW_JS = """
 <script>
 (function(){
-  var track=document.getElementById('slide-track');
-  if(!track)return;
-  var slides=track.children,total=slides.length,idx=0;
-  var count=document.getElementById('slide-count');
-  var dots=document.querySelectorAll('.dot'),thumbs=document.querySelectorAll('.thumb');
-  var lb=document.getElementById('lightbox'),lbi=lb.querySelector('img');
-  var first=true;
-  function show(n){
-    idx=((n%total)+total)%total;
-    track.style.transform='translateX(-'+(idx*100)+'%)';
-    if(count)count.innerHTML='<b>'+(idx+1)+'</b> / '+total;
-    dots.forEach(function(d,i){d.classList.toggle('active',i===idx);});
-    thumbs.forEach(function(t,i){
-      t.classList.toggle('active',i===idx);
-      if(i===idx&&!first&&t.parentNode){
-        var box=t.parentNode;
-        box.scrollTo({left:t.offsetLeft-(box.clientWidth-t.clientWidth)/2,behavior:'smooth'});
-      }
+  var lb=document.getElementById('lightbox');
+  var lbi=lb?lb.querySelector('img'):null;
+  if(lb)lb.addEventListener('click',function(){lb.classList.remove('open');lbi.src='';});
+  document.querySelectorAll('[data-slideshow]').forEach(function(box){
+    var track=box.querySelector('.slide-track');
+    if(!track)return;
+    var slides=track.children,total=slides.length,idx=0;
+    var count=box.querySelector('.slide-count');
+    var dots=box.querySelectorAll('.dot'),thumbs=box.querySelectorAll('.thumb');
+    var first=true;
+    function load(i){
+      var im=slides[((i%total)+total)%total].querySelector('img');
+      if(im&&im.dataset.src){im.src=im.dataset.src;delete im.dataset.src;}
+    }
+    function show(n){
+      idx=((n%total)+total)%total;
+      load(idx);load(idx+1);load(idx-1);
+      track.style.transform='translateX(-'+(idx*100)+'%)';
+      if(count)count.innerHTML='<b>'+(idx+1)+'</b> / '+total;
+      dots.forEach(function(d,i){d.classList.toggle('active',i===idx);});
+      thumbs.forEach(function(t,i){
+        t.classList.toggle('active',i===idx);
+        if(i===idx&&!first&&t.parentNode){
+          var strip=t.parentNode;
+          strip.scrollTo({left:t.offsetLeft-(strip.clientWidth-t.clientWidth)/2,behavior:'smooth'});
+        }
+      });
+      first=false;
+    }
+    var prev=box.querySelector('.arrow.prev'),next=box.querySelector('.arrow.next');
+    if(prev)prev.addEventListener('click',function(){show(idx-1);});
+    if(next)next.addEventListener('click',function(){show(idx+1);});
+    dots.forEach(function(d,i){d.addEventListener('click',function(){show(i);});});
+    thumbs.forEach(function(t,i){t.addEventListener('click',function(){show(i);});});
+    if(box.dataset.keyboard){
+      document.addEventListener('keydown',function(e){
+        if(e.key==='ArrowLeft')show(idx-1);
+        else if(e.key==='ArrowRight')show(idx+1);
+        else if(e.key==='Escape'&&lb){lb.classList.remove('open');lbi.src='';}
+      });
+    }
+    var startX=null,startY=null,swiped=false;
+    track.addEventListener('touchstart',function(e){
+      startX=e.touches[0].clientX;startY=e.touches[0].clientY;swiped=false;
+    },{passive:true});
+    track.addEventListener('touchend',function(e){
+      if(startX===null)return;
+      var dx=e.changedTouches[0].clientX-startX,dy=e.changedTouches[0].clientY-startY;
+      if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)){swiped=true;show(idx+(dx<0?1:-1));}
+      startX=null;
+    },{passive:true});
+    track.querySelectorAll('img').forEach(function(im){
+      im.addEventListener('click',function(){
+        if(swiped){swiped=false;return;}
+        if(!lb)return;
+        load(idx);
+        lbi.src=im.src||im.dataset.src;lbi.alt=im.alt;lb.classList.add('open');
+      });
     });
-    first=false;
-  }
-  var prev=document.getElementById('slide-prev'),next=document.getElementById('slide-next');
-  if(prev)prev.addEventListener('click',function(){show(idx-1);});
-  if(next)next.addEventListener('click',function(){show(idx+1);});
-  dots.forEach(function(d,i){d.addEventListener('click',function(){show(i);});});
-  thumbs.forEach(function(t,i){t.addEventListener('click',function(){show(i);});});
-  document.addEventListener('keydown',function(e){
-    if(e.key==='ArrowLeft')show(idx-1);
-    else if(e.key==='ArrowRight')show(idx+1);
-    else if(e.key==='Escape'){lb.classList.remove('open');lbi.src='';}
+    show(0);
   });
-  var startX=null,startY=null,swiped=false;
-  track.addEventListener('touchstart',function(e){
-    startX=e.touches[0].clientX;startY=e.touches[0].clientY;swiped=false;
-  },{passive:true});
-  track.addEventListener('touchend',function(e){
-    if(startX===null)return;
-    var dx=e.changedTouches[0].clientX-startX,dy=e.changedTouches[0].clientY-startY;
-    if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)){swiped=true;show(idx+(dx<0?1:-1));}
-    startX=null;
-  },{passive:true});
-  track.querySelectorAll('img').forEach(function(im){
-    im.addEventListener('click',function(){
-      if(swiped){swiped=false;return;}
-      lbi.src=im.src;lbi.alt=im.alt;lb.classList.add('open');
-    });
-  });
-  lb.addEventListener('click',function(){lb.classList.remove('open');lbi.src='';});
-  show(0);
 })();
 </script>
 """
@@ -283,19 +305,19 @@ def build_preview(slug, title, tag, color, desc, inside, pages):
         parts.append('<p class="meta">Tap the page to see it bigger. '
                      'Print at 100%% (actual size) on US Letter paper.</p>')
     parts.append("</div>")
-    parts.append('<div class="slideshow">')
-    parts.append('<div class="slide-viewport"><div class="slide-track" id="slide-track">')
+    parts.append('<div class="slideshow" data-slideshow data-keyboard="1">')
+    parts.append('<div class="slide-viewport"><div class="slide-track">')
     for i in range(1, pages + 1):
         parts.append('<div class="slide"><img src="../preview-images/%s/page-%02d.jpg" '
                      'alt="%s printable, page %d of %d" decoding="async"></div>'
                      % (slug, i, html.escape(title), i, pages))
     parts.append("</div></div>")
     if pages > 1:
-        parts.append('<button class="arrow prev" id="slide-prev" aria-label="Previous page">&#8249;</button>')
-        parts.append('<button class="arrow next" id="slide-next" aria-label="Next page">&#8250;</button>')
+        parts.append('<button class="arrow prev" aria-label="Previous page">&#8249;</button>')
+        parts.append('<button class="arrow next" aria-label="Next page">&#8250;</button>')
         dots = "".join('<button class="dot%s" aria-label="Go to page %d"></button>'
                        % (" active" if i == 1 else "", i) for i in range(1, pages + 1))
-        parts.append('<div class="slide-meta"><span class="slide-count" id="slide-count">'
+        parts.append('<div class="slide-meta"><span class="slide-count">'
                      '<b>1</b> / %d</span><span class="dots">%s</span></div>' % (pages, dots))
         thumbs = "".join(
             '<button class="thumb%s" aria-label="Preview page %d">'
@@ -334,29 +356,59 @@ def build_index(counts):
     for slug, title, tag, color, desc, _ in DESIGNS:
         pages = counts[slug]
         page_word = "1 page" if pages == 1 else "%d pages" % pages
+        # Inline slideshow in the card: flip through every page with the
+        # arrows right here in the catalog, no new page needed. Only the
+        # cover loads up front; the other pages load on demand (data-src).
+        slides = []
+        for i in range(1, pages + 1):
+            src = "preview-images/%s/page-%02d.jpg" % (slug, i)
+            if i == 1:
+                slides.append(
+                    '<div class="slide"><img src="%s" alt="%s printable, page 1 of %d" '
+                    'decoding="async"></div>' % (src, html.escape(title), pages))
+            else:
+                slides.append(
+                    '<div class="slide"><img data-src="%s" alt="%s printable, page %d of %d" '
+                    'loading="lazy" decoding="async"></div>'
+                    % (src, html.escape(title), i, pages))
+        show = ['<div class="slideshow" data-slideshow>',
+                '<div class="slide-viewport"><div class="slide-track">',
+                "".join(slides), "</div></div>"]
+        if pages > 1:
+            dots = "".join('<button class="dot%s" aria-label="Go to page %d"></button>'
+                           % (" active" if i == 1 else "", i) for i in range(1, pages + 1))
+            show.append('<button class="arrow prev" aria-label="Previous page of %s">&#8249;</button>'
+                        % html.escape(title))
+            show.append('<button class="arrow next" aria-label="Next page of %s">&#8250;</button>'
+                        % html.escape(title))
+            show.append('<div class="slide-meta"><span class="slide-count"><b>1</b> / %d</span>'
+                        '<span class="dots">%s</span></div>' % (pages, dots))
+        show.append("</div>")
         cards.append(
-            '<article class="card"><a class="cover" href="preview/%s.html">'
-            '<img src="printables/%s-preview.png" alt="%s printable preview" loading="lazy"></a>'
+            '<article class="card">%s'
             '<div class="body"><span class="tag" style="color:%s">%s</span>'
-            '<h2><a href="preview/%s.html">%s</a></h2><p>%s</p>'
+            '<h2>%s</h2><p>%s</p>'
             '<span class="pages">%s · Free PDF</span>'
-            '<a class="btn" href="preview/%s.html">Preview pages</a></div></article>'
-            % (slug, slug, html.escape(title), color, html.escape(tag),
-               slug, html.escape(title), html.escape(desc), page_word, slug))
+            '<a class="btn" href="printables/%s.pdf" download>Download free PDF</a>'
+            '</div></article>'
+            % ("".join(show), color, html.escape(tag),
+               html.escape(title), html.escape(desc), page_word, slug))
     body = f"""{head_old}<style>{CSS}</style></head><body>
 <div class="cmyk"><i class="c"></i><i class="m"></i><i class="y"></i><i class="k"></i></div>
 <div class="wrap">
 <header><span class="badge">Free PDF downloads</span>
 <h1>Free printable designs<br>that make life <span>organized</span></h1>
-<p class="sub">Planners, trackers and charts in US Letter PDF — preview every page first, then download free and print at home in seconds. New designs added every week.</p></header>
+<p class="sub">Planners, trackers and charts in US Letter PDF — flip through every page with the arrows right here, then download free and print at home in seconds. New designs added every week.</p></header>
 <div class="grid">
 {chr(10).join(cards)}
 </div>
 <section class="info"><div class="box"><h2>How it works</h2>
-<p>1. Pick a design and preview every page. 2. Download the free PDF. 3. Print at 100% (actual size) on US Letter paper. All printables are free for personal and classroom use — please don't resell or redistribute the files.</p></div></section>
+<p>1. Pick a design and flip through its pages with the arrows (or swipe on your phone). 2. Download the free PDF. 3. Print at 100% (actual size) on US Letter paper. All printables are free for personal and classroom use — please don't resell or redistribute the files.</p></div></section>
 <section class="info"><div class="box"><h2>Want a custom design?</h2>
 <p>We design printable planners, trackers and charts for creators and small businesses. Tell us what you need at <a href="mailto:hello@digitalprinting.shop">hello@digitalprinting.shop</a>.</p></div></section>
 </div>
+<div id="lightbox"><img alt=""></div>
+{SLIDESHOW_JS}
 {FOOTER}"""
     with open(os.path.join(ROOT, "index.html"), "w") as f:
         f.write(body)
