@@ -22,3 +22,12 @@
 - Pin Pinterest 5 pertama (gambar 1000x1500 siap di printables/*-pin.png).
 - Bundle premium per niche (10–20 halaman) $9–19 di Etsy/Gumroad setelah trafik awal.
 - Email capture tukar download; batch 2: teacher planner, homeschool, wellness/self-care.
+
+## Batch 2 — 26 Dec 2026 (order "bikin yang lain lah cuk")
+Riset: planner Januari (goal/budget/habit) lonjakan musiman; wedding planner puncak musim lamaran Des–Mar, nilai niche tinggi; cleaning schedule/chore chart permintaan stabil sepanjang tahun; teacher/homeschool pembeli berulang; wellness/self-care konversi tinggi dari riset batch 1. Undated beats dated.
+1. Monthly Budget Planner — "monthly budget planner printable", "paycheck budget"
+2. Weekly Cleaning Schedule — "weekly cleaning schedule printable", "cleaning checklist"
+3. Wedding Planning Checklist — "wedding planning checklist printable", "wedding timeline"
+4. Teacher Lesson Planner — "teacher lesson planner printable", "weekly lesson plan"
+5. Self-Care Weekly Planner — "self care planner printable", "mood tracker printable"
+Pin 1000x1500 siap di printables/*-pin.png, upload menyusul (hari ini sudah 5 pin, batas anti-spam).
