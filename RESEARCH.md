@@ -35,3 +35,5 @@ Pin 1000x1500 siap di printables/*-pin.png, upload menyusul (hari ini sudah 5 pi
 ## Batch 3 — 26 Dec 2026 (order "buat semuanya, post sekarang")
 Semua kategori terwakili: party (Birthday Party Labels), kids & classroom (Alphabet Tracing Worksheet), small business (Thank You Cards), seasonal (New Year 2027 Goals), stickers & labels (Pantry Jar Labels), games (Family Bingo), faith & journaling (Gratitude Journal). Digabung batch 2: wedding, home/cleaning, wellness/self-care, money/budget, teacher. Total katalog 18 desain.
 Pin 1000x1500 siap semua, upload Pinterest bertahap maks 5/hari.
+
+Update 26 Dec sore: 12 desain batch 2+3 diperluas jadi 10 halaman/PDF (cover + halaman utama + 8 halaman isi bervariasi), pin pakai cover saja. Batas 5 pin/hari dicabut user, upload semua pin batch baru sekarang.
