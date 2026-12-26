@@ -31,3 +31,7 @@ Riset: planner Januari (goal/budget/habit) lonjakan musiman; wedding planner pun
 4. Teacher Lesson Planner — "teacher lesson planner printable", "weekly lesson plan"
 5. Self-Care Weekly Planner — "self care planner printable", "mood tracker printable"
 Pin 1000x1500 siap di printables/*-pin.png, upload menyusul (hari ini sudah 5 pin, batas anti-spam).
+
+## Batch 3 — 26 Dec 2026 (order "buat semuanya, post sekarang")
+Semua kategori terwakili: party (Birthday Party Labels), kids & classroom (Alphabet Tracing Worksheet), small business (Thank You Cards), seasonal (New Year 2027 Goals), stickers & labels (Pantry Jar Labels), games (Family Bingo), faith & journaling (Gratitude Journal). Digabung batch 2: wedding, home/cleaning, wellness/self-care, money/budget, teacher. Total katalog 18 desain.
+Pin 1000x1500 siap semua, upload Pinterest bertahap maks 5/hari.
