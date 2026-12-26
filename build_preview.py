@@ -78,6 +78,15 @@ DESIGNS = [
      "Three good things, a kind moment, and a prayer or hope for tomorrow.",
      ["Gratitude journal page", "Morning page", "Evening page", "30 days of gratitude",
       "Kindness challenge", "Prayer journal", "Weekly reflection", "Blessings list"]),
+    ("2027-calendar-minimal", "2027 Calendar — Minimal Modern", "Calendar", "#35bdf0",
+     "A clean 2027 wall calendar: big month names, US holidays marked, notes on every month.",
+     ["Cover with year at a glance", "January–December 2027", "US holidays marked", "Notes on every month"]),
+    ("2027-calendar-colorful", "2027 Calendar — Colorful", "Calendar", "#ff5cab",
+     "A bright 2027 calendar with big write-in boxes for family plans, school and work.",
+     ["Cover with year at a glance", "January–December 2027", "US holidays marked", "Notes on every month"]),
+    ("2027-calendar-botanical", "2027 Calendar — Botanical", "Calendar", "#7ba05b",
+     "A calm botanical 2027 calendar in sage and terracotta, elegant on any wall or desk.",
+     ["Cover with year at a glance", "January–December 2027", "US holidays marked", "Notes on every month"]),
 ]
 
 CSS = """
