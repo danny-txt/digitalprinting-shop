@@ -1,0 +1,24 @@
+# Riset Printable Batch 1 — 26 Dec 2026
+
+## Temuan pasar
+- Printable planners/trackers kategori digital terlaris Etsy: pencarian 8.100–22.000/bulan, harga rata-rata $9–19, bundle $29–69 (Craftific, data eRank/Marmalead pertengahan 2026).
+- Niche planner konversi tertinggi: ADHD daily planner (~9.900 pencarian/bulan, kompetisi rendah), wellness/self-care (~8.100), teacher (~6.600), homeschool (~4.800). Kuncinya spesifik, bukan planner generik.
+- Budget planner: permintaan tinggi sepanjang tahun, lonjakan Januari; single $8–15, bundle $18–30, kompetisi tinggi. Sinking funds tracker = versi niche-nya yang lebih sepi ("sinking funds tracker printable").
+- Habit tracker: kategori tumbuh, format 30-day challenge laris; single $4–8, bundle $10–18, kompetisi lebih rendah dari budget.
+- Meal planner + grocery list: permintaan stabil, $5–10.
+- Kids activity/reward chart: permintaan tinggi (worksheets, games, learning packs), format reward chart/sticker chart populer di situs free printables.
+- Small business templates (order tracker, inventory, price list): pembeli spesifik (crafter, market seller), kompetisi rendah.
+- Mega bundle Etsy contoh: 20 planner/tracker $18,60; whole-shop bundle $40,73; bullet journal 500+ halaman $4,20 (70% off dari $14). Harga premium realistis: bundle niche $9–19, mega bundle $19–40.
+
+## Batch 1 (gratis, US Letter PDF)
+1. Focus Day Planner — ADHD-friendly, keyword: "adhd daily planner printable", "focus planner"
+2. Sinking Funds Tracker — keyword: "sinking funds tracker printable", "savings tracker"
+3. Weekly Meal Planner — keyword: "weekly meal planner printable", "grocery list printable"
+4. 30-Day Habit Tracker — keyword: "30 day habit tracker printable"
+5. Kids Reward Chart — keyword: "kids reward chart printable", "sticker chart"
+6. Small Business Order Tracker — keyword: "order tracker printable", "craft fair sales tracker"
+
+## Berikutnya
+- Pin Pinterest 5 pertama (gambar 1000x1500 siap di printables/*-pin.png).
+- Bundle premium per niche (10–20 halaman) $9–19 di Etsy/Gumroad setelah trafik awal.
+- Email capture tukar download; batch 2: teacher planner, homeschool, wellness/self-care.
