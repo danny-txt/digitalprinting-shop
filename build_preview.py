@@ -101,23 +101,83 @@ footer a,.box a{color:#7fd4f5;text-decoration:none}
 .meta{color:#9aa6b5;font-size:15px;margin:8px 0 4px}.meta b{color:#f4f6f8}
 .inside{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 4px}.inside span{background:#13202e;border:1px solid #1f3a4d;color:#cfe9f7;padding:5px 12px;border-radius:999px;font-size:13px;font-weight:600}
 .dl{font-size:17px;padding:16px 30px;margin:20px 0 6px}
-.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:26px;padding:26px 0 10px}
-figure.page{background:#11161f;border:1px solid rgba(255,255,255,.1);border-radius:16px;overflow:hidden}
-figure.page img{width:100%;display:block;background:#fff;cursor:zoom-in}
-figcaption{padding:10px 16px;color:#9aa6b5;font-size:14px;font-weight:600}
+.slideshow{position:relative;max-width:760px;margin:26px auto 6px}
+.slide-viewport{overflow:hidden;border:1px solid rgba(255,255,255,.12);border-radius:16px;background:#fff}
+.slide-track{display:flex;transition:transform .35s ease;touch-action:pan-y;will-change:transform}
+.slide{min-width:100%}
+.slide img{width:100%;display:block;background:#fff;cursor:zoom-in;-webkit-user-drag:none;user-select:none}
+.arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:5;width:52px;height:52px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(11,14,19,.82);color:#fff;font-size:32px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0 0 4px}
+.arrow:hover{background:#00a9e0;color:#04121c}
+.arrow.prev{left:12px}.arrow.next{right:12px}
+@media(max-width:640px){.arrow{width:44px;height:44px;font-size:27px}.arrow.prev{left:8px}.arrow.next{right:8px}}
+.slide-meta{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:14px 2px 0}
+.slide-count{color:#9aa6b5;font-size:15px;font-weight:700;white-space:nowrap}
+.slide-count b{color:#f4f6f8}
+.dots{display:flex;gap:7px;flex-wrap:wrap;justify-content:flex-end}
+.dot{width:10px;height:10px;border-radius:50%;border:0;background:#2a323f;cursor:pointer;padding:0}
+.dot.active{background:#00a9e0;transform:scale(1.25)}
+.thumbs{display:flex;gap:10px;overflow-x:auto;padding:14px 2px 8px;scrollbar-width:thin}
+.thumb{flex:0 0 64px;border:2px solid transparent;border-radius:8px;overflow:hidden;background:#fff;cursor:pointer;padding:0;opacity:.55}
+.thumb img{width:100%;display:block}
+.thumb.active{border-color:#00a9e0;opacity:1}
 #lightbox{position:fixed;inset:0;background:rgba(4,8,13,.94);display:none;align-items:center;justify-content:center;z-index:50;cursor:zoom-out;padding:18px}
 #lightbox.open{display:flex}#lightbox img{max-width:100%;max-height:100%;border-radius:8px;background:#fff}
 .more{padding:14px 0 4px}.more a{color:#7fd4f5;text-decoration:none;font-weight:700}
 """
 
-LIGHTBOX_JS = """
+SLIDESHOW_JS = """
 <script>
-var lb=document.getElementById('lightbox'),lbi=lb.querySelector('img');
-document.querySelectorAll('figure.page img').forEach(function(im){
-  im.addEventListener('click',function(){lbi.src=im.src;lbi.alt=im.alt;lb.classList.add('open');});
-});
-lb.addEventListener('click',function(){lb.classList.remove('open');lbi.src='';});
-document.addEventListener('keydown',function(e){if(e.key==='Escape'){lb.classList.remove('open');lbi.src='';}});
+(function(){
+  var track=document.getElementById('slide-track');
+  if(!track)return;
+  var slides=track.children,total=slides.length,idx=0;
+  var count=document.getElementById('slide-count');
+  var dots=document.querySelectorAll('.dot'),thumbs=document.querySelectorAll('.thumb');
+  var lb=document.getElementById('lightbox'),lbi=lb.querySelector('img');
+  var first=true;
+  function show(n){
+    idx=((n%total)+total)%total;
+    track.style.transform='translateX(-'+(idx*100)+'%)';
+    if(count)count.innerHTML='<b>'+(idx+1)+'</b> / '+total;
+    dots.forEach(function(d,i){d.classList.toggle('active',i===idx);});
+    thumbs.forEach(function(t,i){
+      t.classList.toggle('active',i===idx);
+      if(i===idx&&!first&&t.parentNode){
+        var box=t.parentNode;
+        box.scrollTo({left:t.offsetLeft-(box.clientWidth-t.clientWidth)/2,behavior:'smooth'});
+      }
+    });
+    first=false;
+  }
+  var prev=document.getElementById('slide-prev'),next=document.getElementById('slide-next');
+  if(prev)prev.addEventListener('click',function(){show(idx-1);});
+  if(next)next.addEventListener('click',function(){show(idx+1);});
+  dots.forEach(function(d,i){d.addEventListener('click',function(){show(i);});});
+  thumbs.forEach(function(t,i){t.addEventListener('click',function(){show(i);});});
+  document.addEventListener('keydown',function(e){
+    if(e.key==='ArrowLeft')show(idx-1);
+    else if(e.key==='ArrowRight')show(idx+1);
+    else if(e.key==='Escape'){lb.classList.remove('open');lbi.src='';}
+  });
+  var startX=null,startY=null,swiped=false;
+  track.addEventListener('touchstart',function(e){
+    startX=e.touches[0].clientX;startY=e.touches[0].clientY;swiped=false;
+  },{passive:true});
+  track.addEventListener('touchend',function(e){
+    if(startX===null)return;
+    var dx=e.changedTouches[0].clientX-startX,dy=e.changedTouches[0].clientY-startY;
+    if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)){swiped=true;show(idx+(dx<0?1:-1));}
+    startX=null;
+  },{passive:true});
+  track.querySelectorAll('img').forEach(function(im){
+    im.addEventListener('click',function(){
+      if(swiped){swiped=false;return;}
+      lbi.src=im.src;lbi.alt=im.alt;lb.classList.add('open');
+    });
+  });
+  lb.addEventListener('click',function(){lb.classList.remove('open');lbi.src='';});
+  show(0);
+})();
 </script>
 """
 
@@ -197,24 +257,39 @@ def build_preview(slug, title, tag, color, desc, inside, pages):
                      "".join("<span>%s</span>" % html.escape(x) for x in inside))
     parts.append('<a class="btn dl" href="../printables/%s.pdf" download>Download free PDF (%s)</a>'
                  % (slug, page_word))
-    parts.append('<p class="meta">Look through every page below first — tap a page to see it bigger. '
-                 'Print at 100%% (actual size) on US Letter paper.</p>')
+    if pages > 1:
+        parts.append('<p class="meta">Flip through every page with the arrows or swipe sideways — '
+                     'tap a page to see it bigger. Print at 100%% (actual size) on US Letter paper.</p>')
+    else:
+        parts.append('<p class="meta">Tap the page to see it bigger. '
+                     'Print at 100%% (actual size) on US Letter paper.</p>')
     parts.append("</div>")
-    parts.append('<div class="gallery">')
+    parts.append('<div class="slideshow">')
+    parts.append('<div class="slide-viewport"><div class="slide-track" id="slide-track">')
     for i in range(1, pages + 1):
-        label = "Page %d of %d" % (i, pages) if pages > 1 else "The printable page"
-        if pages > 1 and i == 1:
-            label += " · Cover"
-        parts.append('<figure class="page"><img src="../preview-images/%s/page-%02d.jpg" '
-                     'alt="%s printable, page %d" loading="lazy"><figcaption>%s</figcaption></figure>'
-                     % (slug, i, html.escape(title), i, label))
+        parts.append('<div class="slide"><img src="../preview-images/%s/page-%02d.jpg" '
+                     'alt="%s printable, page %d of %d" decoding="async"></div>'
+                     % (slug, i, html.escape(title), i, pages))
+    parts.append("</div></div>")
+    if pages > 1:
+        parts.append('<button class="arrow prev" id="slide-prev" aria-label="Previous page">&#8249;</button>')
+        parts.append('<button class="arrow next" id="slide-next" aria-label="Next page">&#8250;</button>')
+        dots = "".join('<button class="dot%s" aria-label="Go to page %d"></button>'
+                       % (" active" if i == 1 else "", i) for i in range(1, pages + 1))
+        parts.append('<div class="slide-meta"><span class="slide-count" id="slide-count">'
+                     '<b>1</b> / %d</span><span class="dots">%s</span></div>' % (pages, dots))
+        thumbs = "".join(
+            '<button class="thumb%s" aria-label="Preview page %d">'
+            '<img src="../preview-images/%s/page-%02d.jpg" alt="" loading="lazy"></button>'
+            % (" active" if i == 1 else "", i, slug, i) for i in range(1, pages + 1))
+        parts.append('<div class="thumbs">%s</div>' % thumbs)
     parts.append("</div>")
     parts.append('<a class="btn dl" href="../printables/%s.pdf" download>Download free PDF (%s)</a>'
                  % (slug, page_word))
     parts.append('<p class="more"><a href="../">&larr; Browse all free printables</a></p>')
     parts.append("</div>")
     parts.append('<div id="lightbox"><img alt=""></div>')
-    parts.append(LIGHTBOX_JS)
+    parts.append(SLIDESHOW_JS)
     parts.append(FOOTER)
     path = os.path.join(ROOT, "preview", slug + ".html")
     os.makedirs(os.path.dirname(path), exist_ok=True)
