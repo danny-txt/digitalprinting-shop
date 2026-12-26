@@ -125,6 +125,25 @@ footer a,.box a{color:#7fd4f5;text-decoration:none}
 .more{padding:14px 0 4px}.more a{color:#7fd4f5;text-decoration:none;font-weight:700}
 """
 
+# Temporary bridge until GitHub Pages issues the TLS certificate and
+# https_enforced can be turned on: on http, probe the https version first
+# and redirect only if it answers, so the site never breaks while the
+# certificate is still missing. Remove once https_enforced is on.
+HTTPS_BRIDGE_JS = """<script>
+(function(){
+  if(location.protocol!=='http:')return;
+  var target='https://'+location.host+location.pathname+location.search+location.hash;
+  try{
+    var ctrl=new AbortController();
+    setTimeout(function(){ctrl.abort();},4000);
+    fetch(target,{method:'HEAD',mode:'no-cors',signal:ctrl.signal})
+      .then(function(){location.replace(target);})
+      .catch(function(){});
+  }catch(e){}
+})();
+</script>
+"""
+
 SLIDESHOW_JS = """
 <script>
 (function(){
@@ -216,7 +235,7 @@ def head(title, desc, canonical, og_image=None):
     return f"""<!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="{html.escape(desc)}">
+{HTTPS_BRIDGE_JS}<meta name="description" content="{html.escape(desc)}">
 <meta name="p:domain_verify" content="50cf0720fd1754965588147f667e4011"/>
 <meta name="robots" content="index, follow"><meta name="author" content="Digital Printing">
 <link rel="canonical" href="{canonical}">
@@ -302,6 +321,15 @@ def build_index(counts):
         old = f.read()
     # keep the original SEO head (title/meta/og/keywords) verbatim, swap in new CSS
     head_old = old.split("<style>")[0]
+    # refresh the temporary https bridge script (drop any previous copy)
+    import re
+    head_old = re.sub(r"<script>\n\(function\(\)\{\n  if\(location\.protocol.*?</script>\n",
+                      "", head_old, flags=re.S)
+    head_old = head_old.replace('<meta name="description">',
+                                HTTPS_BRIDGE_JS + '<meta name="description">', 1) \
+        if '<meta name="description">' in head_old else \
+        head_old.replace('<meta name="description"',
+                         HTTPS_BRIDGE_JS + '<meta name="description"', 1)
     cards = []
     for slug, title, tag, color, desc, _ in DESIGNS:
         pages = counts[slug]

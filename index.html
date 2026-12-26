@@ -1,6 +1,19 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+(function(){
+  if(location.protocol!=='http:')return;
+  var target='https://'+location.host+location.pathname+location.search+location.hash;
+  try{
+    var ctrl=new AbortController();
+    setTimeout(function(){ctrl.abort();},4000);
+    fetch(target,{method:'HEAD',mode:'no-cors',signal:ctrl.signal})
+      .then(function(){location.replace(target);})
+      .catch(function(){});
+  }catch(e){}
+})();
+</script>
 <meta name="description" content="Free printable designs from Digital Printing: focus day planner, sinking funds tracker, weekly meal planner, 30-day habit tracker, kids reward chart, order tracker, monthly budget planner, cleaning schedule, wedding checklist, teacher lesson planner and self-care planner. Instant PDF download, US Letter.">
 <meta name="keywords" content="free printables, printable planner, habit tracker printable, meal planner printable, sinking funds tracker, kids reward chart, monthly budget planner, cleaning schedule printable, wedding checklist printable, teacher lesson planner, self-care planner, free planner PDF">
 <meta name="p:domain_verify" content="50cf0720fd1754965588147f667e4011"/>

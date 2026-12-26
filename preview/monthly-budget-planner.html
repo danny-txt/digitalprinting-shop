@@ -1,6 +1,19 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+(function(){
+  if(location.protocol!=='http:')return;
+  var target='https://'+location.host+location.pathname+location.search+location.hash;
+  try{
+    var ctrl=new AbortController();
+    setTimeout(function(){ctrl.abort();},4000);
+    fetch(target,{method:'HEAD',mode:'no-cors',signal:ctrl.signal})
+      .then(function(){location.replace(target);})
+      .catch(function(){});
+  }catch(e){}
+})();
+</script>
 <meta name="description" content="Free Monthly Budget Planner printable (10 pages, US Letter PDF). Give every dollar a job: income, planned vs actual spending, and one money goal for the month. Preview every page, then download free.">
 <meta name="p:domain_verify" content="50cf0720fd1754965588147f667e4011"/>
 <meta name="robots" content="index, follow"><meta name="author" content="Digital Printing">
