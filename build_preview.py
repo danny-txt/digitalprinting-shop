@@ -6,7 +6,9 @@ can flip through a design right in the catalog without opening a new page,
 then download the free PDF from the card. Standalone preview/<slug>.html
 pages are still generated for SEO and direct links.
 Re-runnable: renders page images, regenerates preview pages, index cards
-and sitemap. Run after adding a design to DESIGNS below.
+and sitemap. Run after adding a design to DESIGNS below and recording its
+added timestamp in ADDED_AT; the catalog is always sorted newest first, so
+a newly added design automatically appears at the top.
 """
 import html
 import os
@@ -88,6 +90,47 @@ DESIGNS = [
      "A calm botanical 2027 calendar in sage and terracotta, elegant on any wall or desk.",
      ["Cover with year at a glance", "January–December 2027", "US holidays marked", "Notes on every month"]),
 ]
+
+# Explicit added timestamp (Asia/Jakarta) per design. The catalog sorts by
+# this, newest first; designs added in the same batch keep their DESIGNS
+# order. When adding a design, add its slug here with the current time so
+# it lands at the top of the catalog automatically.
+ADDED_AT = {
+    # First batch, 2026-12-26 midday
+    "focus-day-planner": "2026-12-26T12:01+07:00",
+    "sinking-funds-tracker": "2026-12-26T12:01+07:00",
+    "weekly-meal-planner": "2026-12-26T12:01+07:00",
+    "30-day-habit-tracker": "2026-12-26T12:01+07:00",
+    "kids-reward-chart": "2026-12-26T12:01+07:00",
+    "small-business-order-tracker": "2026-12-26T12:01+07:00",
+    # 10-page batch, 2026-12-26 afternoon
+    "monthly-budget-planner": "2026-12-26T15:44+07:00",
+    "weekly-cleaning-schedule": "2026-12-26T15:44+07:00",
+    "wedding-planning-checklist": "2026-12-26T15:44+07:00",
+    "teacher-lesson-planner": "2026-12-26T15:44+07:00",
+    "self-care-weekly-planner": "2026-12-26T15:44+07:00",
+    "birthday-party-labels": "2026-12-26T15:44+07:00",
+    "alphabet-tracing-worksheet": "2026-12-26T15:44+07:00",
+    "small-business-thank-you-cards": "2026-12-26T15:44+07:00",
+    "new-year-2027-goals-planner": "2026-12-26T15:44+07:00",
+    "pantry-jar-labels": "2026-12-26T15:44+07:00",
+    "family-bingo-game": "2026-12-26T15:44+07:00",
+    "gratitude-journal-page": "2026-12-26T15:44+07:00",
+    # 2027 calendars, 2026-12-26 late afternoon
+    "2027-calendar-minimal": "2026-12-26T16:35+07:00",
+    "2027-calendar-colorful": "2026-12-26T16:35+07:00",
+    "2027-calendar-botanical": "2026-12-26T16:35+07:00",
+}
+
+
+def catalog_designs():
+    """Designs newest first. Python's sort is stable, so designs sharing a
+    timestamp keep their DESIGNS order within the batch."""
+    missing = [d[0] for d in DESIGNS if d[0] not in ADDED_AT]
+    if missing:
+        raise RuntimeError("Missing ADDED_AT timestamp for: " + ", ".join(missing))
+    return sorted(DESIGNS, key=lambda d: ADDED_AT[d[0]], reverse=True)
+
 
 CSS = """
 *{box-sizing:border-box;margin:0;padding:0}body{font-family:Manrope,system-ui,sans-serif;background:#0b0e13;color:#f4f6f8;line-height:1.55}
@@ -362,7 +405,7 @@ def build_index(counts):
         head_old.replace('<meta name="description"',
                          HTTPS_BRIDGE_JS + '<meta name="description"', 1)
     cards = []
-    for slug, title, tag, color, desc, _ in DESIGNS:
+    for slug, title, tag, color, desc, _ in catalog_designs():
         pages = counts[slug]
         page_word = "1 page" if pages == 1 else "%d pages" % pages
         # Inline slideshow in the card: flip through every page with the
@@ -425,7 +468,7 @@ def build_index(counts):
 
 def build_sitemap():
     urls = ['  <url><loc>%s/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>' % SITE]
-    for slug, *_ in DESIGNS:
+    for slug, *_ in catalog_designs():
         urls.append('  <url><loc>%s/preview/%s.html</loc><changefreq>monthly</changefreq>'
                     '<priority>0.8</priority></url>' % (SITE, slug))
     with open(os.path.join(ROOT, "sitemap.xml"), "w") as f:
