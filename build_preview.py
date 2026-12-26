@@ -89,6 +89,12 @@ DESIGNS = [
     ("2027-calendar-botanical", "2027 Calendar — Botanical", "Calendar", "#7ba05b",
      "A calm botanical 2027 calendar in sage and terracotta, elegant on any wall or desk.",
      ["Cover with year at a glance", "January–December 2027", "US holidays marked", "Notes on every month"]),
+    ("2027-global-calendar-atlas", "2027 Global Calendar — Atlas", "Calendar", "#35bdf0",
+     "A clean global 2027 calendar for anywhere in the world: Monday-start weeks, week numbers, no holidays, just dates.",
+     ["Cover with year at a glance", "January–December 2027", "Monday-start weeks + week numbers", "Notes on every month"]),
+    ("2027-global-calendar-terra", "2027 Global Calendar — Terra", "Calendar", "#c96f4a",
+     "A warm, calm global 2027 calendar: Monday-start weeks and clean dates with no holidays marked.",
+     ["Cover with year at a glance", "January–December 2027", "Monday-start weeks", "Notes on every month"]),
 ]
 
 # Explicit added timestamp (Asia/Jakarta) per design. The catalog sorts by
@@ -120,6 +126,9 @@ ADDED_AT = {
     "2027-calendar-minimal": "2026-12-26T16:35+07:00",
     "2027-calendar-colorful": "2026-12-26T16:35+07:00",
     "2027-calendar-botanical": "2026-12-26T16:35+07:00",
+    # 2027 global calendars (Monday-start, no holidays), 2026-12-26
+    "2027-global-calendar-atlas": "2026-12-26T16:42+07:00",
+    "2027-global-calendar-terra": "2026-12-26T16:42+07:00",
 }
 
 
