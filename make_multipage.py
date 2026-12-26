@@ -159,8 +159,8 @@ def cover(slug):
     # preview thumb
     prev=captured[slug].resize((1050,1359))
     im.paste(prev,(W-M-1050,1500))
-    d.text((M,H-220),"digitalprinting.shop",font=f(FB,64),fill=(255,255,255))
-    d.text((M,H-130),"Print at home · US Letter PDF",font=f(FR,50),fill=(160,170,190))
+    d.text((M,H-220),"Print at home · US Letter PDF",font=f(FB,64),fill=(255,255,255))
+    d.text((M,H-130),"Free for personal use",font=f(FR,50),fill=(160,170,190))
     return im
 
 def extra_page(slug, idx, spec):

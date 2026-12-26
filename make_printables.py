@@ -30,7 +30,6 @@ def header(d, title, sub, accent):
     d.rounded_rectangle([M, 385, M+260, 405], 10, fill=accent)
 
 def footer(d):
-    d.text((M, H-130), "digitalprinting.shop", font=f(FS, 44), fill=MUT)
     t = "Free for personal use"
     tw = d.textlength(t, font=f(FR, 44))
     d.text((W-M-tw, H-130), t, font=f(FR, 44), fill=MUT)

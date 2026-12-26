@@ -59,7 +59,6 @@ def r3():
         tw=d.textlength(t,font=f(FB,104)); d.text((x+(cw-tw)/2,y+250),t,font=f(FB,104),fill=INK)
         for j,line in enumerate([a,b]):
             tw=d.textlength(line,font=f(FR,50)); d.text((x+(cw-tw)/2,y+470+j*80),line,font=f(FR,50),fill=MUT)
-        tw=d.textlength("digitalprinting.shop",font=f(FS,44)); d.text((x+(cw-tw)/2,y+ch-150),"digitalprinting.shop",font=f(FS,44),fill=(0,150,199))
     footer(d); save(im,"small-business-thank-you-cards")
     pin("small-business-thank-you-cards","Thank You Cards for Small Business","4 printable cards to tuck into every order",(0,150,199))
 
