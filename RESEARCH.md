@@ -37,3 +37,17 @@ Semua kategori terwakili: party (Birthday Party Labels), kids & classroom (Alpha
 Pin 1000x1500 siap semua, upload Pinterest bertahap maks 5/hari.
 
 Update 26 Dec sore: 12 desain batch 2+3 diperluas jadi 10 halaman/PDF (cover + halaman utama + 8 halaman isi bervariasi), pin pakai cover saja. Batas 5 pin/hari dicabut user, upload semua pin batch baru sekarang.
+
+## Batch mingguan — 28 Dec 2026 (10 desain baru, total katalog 30)
+Riset: gelombang Januari = reset & habit planner (90-day lebih realistis dari year planner), budget/debt payoff (tagihan liburan), fitness & meal plan, sleep/stress; Pinterest Predicts 2027 arah analog/journaling (reading log naik); pet care planner naik (pencarian pet gift dobel di Etsy); Valentine dicari mulai pertengahan Januari, pin siap 45 hari sebelum puncak; kids worksheet/flashcard + chore chart permintaan stabil; shower games evergreen; small business content planner niche spesifik.
+1. 90-Day Reset Planner — "90 day reset planner printable", "goal tracker"
+2. Debt Payoff Tracker — "debt payoff tracker printable", "debt free chart"
+3. Workout Log & Fitness Tracker — "workout log printable", "fitness tracker"
+4. Reading Log & Book Tracker — "reading log printable", "book tracker"
+5. Kids Chore Chart — "kids chore chart printable", "morning routine chart"
+6. Sight Words Flashcards — "sight words flashcards printable"
+7. Baby Shower Games — "baby shower games printable"
+8. Social Media Content Planner — "social media content planner printable"
+9. Pet Care Planner — "pet care planner printable", "vet visit log"
+10. Valentine's Day Love Notes — "valentine love notes printable", "valentine cards printable"
+Semua 10 halaman/PDF, pin 1000x1500 siap. Upload Pinterest maks 5/hari: 5 pertama hari ini, 5 sisanya hari berikutnya.
